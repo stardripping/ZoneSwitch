@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name">时区切换</string>
+    <string name="tile_name">切换时区</string>
+    <string name="widget_description">显示系统当前城市与时间，轻点即可在新加坡和纽约之间切换。</string>
+    <string name="singapore">新加坡</string>
+    <string name="new_york">纽约</string>
+    <string name="current">当前</string>
+    <string name="toggle">切换至%1$s</string>
+    <string name="busy">切换中…</string>
+    <string name="system_zone">系统时区 · %1$s</string>
+    <string name="auto_on">自动时区已开启，切换后将改为手动</string>
+    <string name="auto_off">手动时区 · 保留系统校时设置</string>
+    <string name="restore">恢复自动时区</string>
+    <string name="auto_active">自动时区已开启</string>
+    <string name="add_tile">添加快捷开关</string>
+    <string name="add_widget">添加桌面组件</string>
+    <string name="shortcuts">快捷入口</string>
+    <string name="state_offline">Shizuku 未启动</string>
+    <string name="state_denied">Shizuku 待授权</string>
+    <string name="state_ready">Shizuku 已连接</string>
+    <string name="open_manager">打开 Shizuku</string>
+    <string name="grant">授权 Shizuku</string>
+    <string name="guide_permission">授权后即可一键切换手机的系统时区</string>
+    <string name="guide_start">请先启动 Shizuku 服务，再返回这里授权</string>
+    <string name="tile_manual">下拉打开快捷设置，点编辑，将「切换时区」拖入面板。长按开关可返回这里。</string>
+    <string name="widget_manual">长按桌面空白处，打开「小组件」，选择「时区切换」并添加到桌面。</string>
+    <string name="grant_manually">请在 Shizuku 的「已授权应用」中允许「时区切换」，然后返回。</string>
+    <string name="grant_denied">未获得授权，系统时区未变更</string>
+    <string name="not_installed">请先安装并启动 Shizuku，然后返回此应用。</string>
+    <string name="ok">知道了</string>
+    <string name="tile_added">已添加到快捷设置</string>
+    <string name="tile_present">快捷开关已在面板中</string>
+    <string name="switch_description">当前%1$s，点击切换至%2$s</string>
+    <string name="access_details">Shizuku 仅用于读取和更改系统时区、控制自动时区。应用不修改系统时间和网络校时设置。\n\n重启手机后，如果显示未启动，请重新启动 Shizuku。</string>
+    <string name="time_detail">%1$s  ·  %2$s</string>
+</resources>

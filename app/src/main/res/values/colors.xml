@@ -1,0 +1,24 @@
+<resources>
+    <color name="bg">#F6F7F4</color>
+    <color name="ink">#152B2F</color>
+    <color name="muted">#4E6568</color>
+    <color name="brand">#006863</color>
+    <color name="on_brand">#FFFFFF</color>
+    <color name="chip">#D9EEE7</color>
+    <color name="chip_text">#0D554F</color>
+    <color name="alert">#F9E7C8</color>
+    <color name="alert_text">#794409</color>
+    <color name="outline">#C5D4D1</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="sg_bg">#D6F1E9</color>
+    <color name="sg_ink">#003E3C</color>
+    <color name="sg_ink_soft">#33635C</color>
+    <color name="sg_accent">#086858</color>
+    <color name="ny_bg">#E2E7FE</color>
+    <color name="ny_ink">#202E5B</color>
+    <color name="ny_ink_soft">#485781</color>
+    <color name="ny_accent">#465C98</color>
+    <color name="launch_bg">#103D48</color>
+    <color name="widget_sg">#075952</color>
+    <color name="widget_ny">#303F70</color>
+</resources>

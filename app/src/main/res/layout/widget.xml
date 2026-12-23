@@ -1,0 +1,17 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:gravity="center"
+    android:background="@drawable/widget_sg" android:padding="2dp">
+    <TextView android:id="@+id/widgetCity"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:textColor="#FFFFFF" android:textSize="13sp"
+        android:textStyle="bold" android:maxLines="1" android:ellipsize="end"
+        android:includeFontPadding="false" android:text="@string/singapore" />
+    <TextClock android:id="@+id/widgetTime"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:format12Hour="HH:mm" android:format24Hour="HH:mm"
+        android:layout_marginTop="1dp" android:includeFontPadding="false"
+        android:gravity="center" android:textColor="#E2FFFFFF" android:maxLines="1"
+        android:fontFamily="sans-serif-medium" android:textSize="12sp" />
+</LinearLayout>

@@ -1,0 +1,45 @@
+# ZoneSwitch · 时区切换
+
+在 Android 手机上，一键切换**新加坡**和**纽约**系统时区。送给「新加坡」的 Claude 用户，也送给经常要看美东时间的朋友。
+
+**[下载 APK · v1.0.0](https://github.com/stardripping/ZoneSwitch/releases/download/v1.0.0/ZoneSwitch-1.0.0.apk)**　·　[更新记录和校验值](https://github.com/stardripping/ZoneSwitch/releases/latest)　·　[Shizuku 启动指南](https://shizuku.rikka.app/zh-hans/guide/setup/)
+
+![新加坡 21:30 与纽约冬令时 08:30 的时区切换示意](docs/cities.svg)
+
+新加坡晚上 9 点半，纽约是冬天早上 8 点半、夏天早上 9 点半。应用使用 `Asia/Singapore` 和 `America/New_York`，由 Android 处理夏令时。只想对照时间的话，打开应用就能同时看到两地的日期和时钟，无需授权。
+
+## 用起来
+
+1. 在 Android 8.0 或更高版本的手机上安装 APK。要切换系统时区，先启动 [Shizuku](https://shizuku.rikka.app/zh-hans/)，无需 Root。
+2. 打开「时区切换」，点「授权 Shizuku」。连接后，点目标城市卡片或主按钮即可切换。
+3. 想少点几下，在应用底部点「添加快捷开关」或「添加桌面组件」，按系统提示确认。也可以手动编辑快捷面板，或从桌面小组件列表里添加。
+
+| 入口 | 操作 |
+| --- | --- |
+| 下拉快捷开关 | 显示当前城市，点一下切换，长按打开应用 |
+| 1×1 桌面组件 | 显示当前城市和时间，轻点切换 |
+| 应用主界面 | 选择目标城市，或点「恢复自动时区」交回系统管理 |
+
+如果手机当前使用其他时区，快捷开关和桌面组件会先切到新加坡。通过无线调试或 USB 调试启动 Shizuku 的用户，重启手机后通常需要重新启动服务。部分厂商系统可能限制 ADB 权限。
+
+## 切换时会发生什么
+
+- 改动会影响**整台手机**的本地时间显示，请留意闹钟和日历。应用会按需关闭自动时区，保留原有网络校时设置。切换后会读回系统设置，失败时尝试恢复原来的自动时区开关。
+- 应用不申请联网或无障碍权限，不更改 IP 地址、定位或账号地区。ZoneSwitch 是独立工具，与 Anthropic 无关联。
+- Shizuku 授权允许应用以 ADB shell 权限执行操作。只给可信的安装包授权，可在 Shizuku 中撤销。临时服务仅接收[四种固定操作](app/src/main/java/io/stardrip/zoneswitch/Zones.kt)，[执行代码](app/src/main/java/io/stardrip/zoneswitch/ZoneUserService.kt)不接收自定义命令。
+
+## 自行构建
+
+使用 JDK 21、Android SDK 35 和仓库内的 Gradle Wrapper。在 Windows 上请放到全英文路径，例如 `C:\dev\ZoneSwitch`，以免 AIDL 编译失败。
+
+```sh
+./gradlew :app:testReleaseUnitTest :app:lintRelease :app:assembleDebug
+```
+
+Windows PowerShell 下把 `./gradlew` 换成 `.\gradlew.bat`。调试版输出到 `app/build/outputs/apk/debug/app-debug.apk`，包名带 `.debug`，可以和发行版共存。
+
+运行 `:app:assembleRelease` 可生成未签名的发行版。需要签名时，把环境变量 `ZONESWITCH_SIGNING` 指向仓库外的属性文件，设置 `storeFile`、`storePassword`、`keyAlias` 和 `keyPassword`。密钥库路径相对于该文件解析。
+
+[21 项单元测试](app/src/test/java/io/stardrip/zoneswitch/ZoneEngineTest.kt)使用模拟系统接口，覆盖双向切换、夏令时、跨日、读写失败与自动时区恢复。不同机型上的 Shizuku 行为还需实机验证。
+
+[第三方组件与许可](third_party/README.md)

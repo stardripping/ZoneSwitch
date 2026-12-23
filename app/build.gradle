@@ -1,0 +1,65 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+def signingPath = System.getenv('ZONESWITCH_SIGNING')
+def credentials = new Properties()
+if (signingPath) {
+    file(signingPath).withInputStream { credentials.load(it) }
+}
+
+android {
+    namespace 'io.stardrip.zoneswitch'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'io.stardrip.zoneswitch'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+        resourceConfigurations += ['zh', 'en']
+    }
+
+    signingConfigs {
+        if (signingPath) {
+            localRelease {
+                storeFile new File(file(signingPath).parentFile, credentials.storeFile)
+                storePassword credentials.storePassword
+                keyAlias credentials.keyAlias
+                keyPassword credentials.keyPassword
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (signingPath) signingConfig signingConfigs.localRelease
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            applicationIdSuffix '.debug'
+        }
+    }
+    buildFeatures {
+        aidl true
+        buildConfig true
+        viewBinding true
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+    testOptions { unitTests.returnDefaultValues = false }
+    lint { abortOnError true }
+}
+
+dependencies {
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'dev.rikka.shizuku:api:13.1.5'
+    implementation 'dev.rikka.shizuku:provider:13.1.5'
+    testImplementation 'junit:junit:4.13.2'
+}
