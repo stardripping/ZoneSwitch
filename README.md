@@ -2,7 +2,7 @@
 
 在 Android 手机上，一键切换**新加坡**和**纽约**系统时区。送给「新加坡」的 Claude 用户，也送给经常要看美东时间的朋友。
 
-**[下载 APK · v1.0.0](https://github.com/stardripping/ZoneSwitch/releases/download/v1.0.0/ZoneSwitch-1.0.0.apk)**　·　[更新记录和校验值](https://github.com/stardripping/ZoneSwitch/releases/latest)　·　[Shizuku 启动指南](https://shizuku.rikka.app/zh-hans/guide/setup/)
+**[下载 APK · v1.0.0](https://github.com/stardripping/ZoneSwitch/releases/download/v1.0.0/ZoneSwitch-1.0.0.apk)**　·　[更新记录和校验值](https://github.com/stardripping/ZoneSwitch/releases/latest)　·　[Shizuku 启动指南](https://shizuku.rikka.app/zh-hans/guide/setup/)　·　[MITNC-1.0](LICENSE)
 
 ![新加坡 21:30 与纽约冬令时 08:30 的时区切换示意](docs/cities.svg)
 
@@ -42,4 +42,10 @@ Windows PowerShell 下把 `./gradlew` 换成 `.\gradlew.bat`。调试版输出�
 
 [21 项单元测试](app/src/test/java/io/stardrip/zoneswitch/ZoneEngineTest.kt)使用模拟系统接口，覆盖双向切换、夏令时、跨日、读写失败与自动时区恢复。不同机型上的 Shizuku 行为还需实机验证。
 
-[第三方组件与许可](third_party/README.md)
+## 许可
+
+ZoneSwitch 的原创代码、文档和插画采用 [MIT + NO CLAUDE 许可证（MITNC-1.0）](LICENSE)。这是一份[源码可用许可](https://github.com/the-shop/mitnc)，对授权对象有特定限制。
+
+**普通 Claude 用户可以用吗？** 可以。第 2(c) 条允许独立用户为自己的用途选择工具或服务。第 2 条列明的 Anthropic、其关联方及其他被排除方不因此获得使用本项目的权利。
+
+符合条件的用户可按许可使用、修改、分发和商用。再分发时请随附 [LICENSE](LICENSE)，并保留第 2 条的限制。[第三方组件](third_party/README.md)继续适用各自原有的许可。

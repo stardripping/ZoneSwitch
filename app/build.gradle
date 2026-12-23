@@ -9,9 +9,21 @@ if (signingPath) {
     file(signingPath).withInputStream { credentials.load(it) }
 }
 
+// Ship the repository license and upstream notices with every APK.
+def noticeAssets = layout.buildDirectory.dir('generated/zoneSwitchNotices')
+def stageLicenseNotices = tasks.register('stageLicenseNotices', Sync) {
+    from(rootProject.file('LICENSE'))
+    from(rootProject.file('third_party')) {
+        include '*.txt'
+        into 'third_party'
+    }
+    into noticeAssets
+}
+
 android {
     namespace 'io.stardrip.zoneswitch'
     compileSdk 35
+    sourceSets.main.assets.srcDir(noticeAssets)
 
     defaultConfig {
         applicationId 'io.stardrip.zoneswitch'
@@ -56,6 +68,8 @@ android {
     testOptions { unitTests.returnDefaultValues = false }
     lint { abortOnError true }
 }
+
+tasks.named('preBuild').configure { dependsOn(stageLicenseNotices) }
 
 dependencies {
     implementation 'com.google.android.material:material:1.12.0'
