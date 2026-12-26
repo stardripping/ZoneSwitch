@@ -10,6 +10,8 @@
 
 要换算指定日期的时间，可以用独立的 [双城时间](twinclock/)。它支持东八区（UTC+8）与美东时间的双向换算，提供 Android 和离线网页版，无需 Shizuku，也不会改动系统时区。
 
+想在 Windows 桌面上常看北京时间？[东八区时钟](east8clock/) 提供免安装的 64 位版本，支持置顶和开机自启，不会更改系统时区。
+
 ## 用起来
 
 1. 在 Android 8.0 或更高版本的手机上安装 APK。要切换系统时区，先启动 [Shizuku](https://shizuku.rikka.app/zh-hans/)，无需 Root。
