@@ -8,6 +8,8 @@
 
 新加坡晚上 9 点半，纽约是冬天早上 8 点半、夏天早上 9 点半。应用使用 `Asia/Singapore` 和 `America/New_York`，由 Android 处理夏令时。只想对照时间的话，打开应用就能同时看到两地的日期和时钟，无需授权。
 
+要换算指定日期的时间，可以用独立的 [双城时间](twinclock/)。它支持东八区（UTC+8）与美东时间的双向换算，提供 Android 和离线网页版，无需 Shizuku，也不会改动系统时区。
+
 ## 用起来
 
 1. 在 Android 8.0 或更高版本的手机上安装 APK。要切换系统时区，先启动 [Shizuku](https://shizuku.rikka.app/zh-hans/)，无需 Root。

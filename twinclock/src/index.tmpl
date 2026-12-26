@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta id="barColor" name="theme-color" content="#090d14">
+<title>双城时间 · 东八区与美东换算</title>
+<script id="appearance">
+@@THEME@@
+</script>
+<style>
+@@CSS@@
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="ic-dark" viewBox="0 0 24 24"><path d="M20.6 14.2A9.1 9.1 0 0 1 9.8 3.4a9.1 9.1 0 1 0 10.8 10.8Z"/><path d="M17 3v5m-2.5-2.5h5M13.5 10v.2"/></symbol>
+<symbol id="ic-light" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.25"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M17.5 17.5 19 19m0-14-1.5 1.5M6.5 17.5 5 19"/></symbol>
+<symbol id="ic-system" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="mark" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+<symbol id="pencil" viewBox="0 0 24 24"><path d="M15.5 5.5l3 3M4 20l4-1 12-12a2.12 2.12 0 0 0-3-3L5 16z"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4m8-4v4M4 10h16M8 14h2m4 0h2m-8 3h2"/></symbol>
+<symbol id="switch" viewBox="0 0 24 24"><path d="M7.5 20V4m-4 4l4-4 4 4m5-4v16m-4-4l4 4 4-4"/></symbol>
+<symbol id="dup" viewBox="0 0 24 24"><rect x="8" y="8" width="12.5" height="13" rx="3"/><path d="M16 5V4.5A1.5 1.5 0 0 0 14.5 3h-9A2.5 2.5 0 0 0 3 5.5v9A1.5 1.5 0 0 0 4.5 16H5"/></symbol>
+<symbol id="return" viewBox="0 0 24 24"><path d="M3.5 5v5h5M4 10a8.5 8.5 0 1 1 .5 6M12 7v5l3 2"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M10 5l7 7-7 7"/></symbol>
+<symbol id="drag" viewBox="0 0 24 24"><path d="M3 12h18M7 8l-4 4 4 4m10-8 4 4-4 4"/></symbol>
+</defs>
+</svg>
+<main id="main">
+ <header>
+  <h1><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="24" cy="23" r="13" fill="#ff914f"/><circle cx="16" cy="17" r="13" fill="var(--bg)" stroke="currentColor" stroke-width="3.4"/><path d="M16 9v8l5 3" stroke="currentColor" stroke-width="3.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>双城时间</h1>
+  <div class="prefs">
+  <div class="system" role="group" aria-label="时间显示格式">
+    <button id="h12" aria-label="12 小时制">12h</button><button id="h24" aria-label="24 小时制" aria-pressed="true">24h</button>
+  </div>
+  <button id="theme" aria-label="选择外观" aria-haspopup="dialog" aria-controls="appearanceSheet" aria-expanded="false"></button>
+  </div>
+ </header>
+ <section id="pair" aria-label="点击任一城市修改日期和时间">
+  <div class="between" id="between">
+   <button id="swap" aria-label="交换北京和纽约的位置"><svg class="ic"><use href="#switch"/></svg></button>
+   <span id="difference"></span><span id="season"></span>
+  </div>
+ </section>
+ <section class="control" aria-label="调整时间">
+  <div class="toolbar">
+   <h2>时间对照</h2>
+   <button id="now"><span class="on"><i></i>实时</span><span class="off"><svg class="ic"><use href="#return"/></svg>回到现在</span></button>
+  </div>
+  <div class="scrub" id="scrub" role="slider" tabindex="0" aria-label="左右滑动时间轴，调整两地时间" aria-orientation="horizontal">
+   <div class="keys"><b id="first"></b><svg class="ic"><use href="#drag"/></svg><b id="second"></b></div>
+   <div class="track" aria-hidden="true"><div id="marks"></div><div class="pin"></div></div>
+  </div>
+  <div class="steps">
+   <button data-delta="-60">−1 小时</button><button data-delta="-15">−15 分</button>
+   <button data-delta="15">+15 分</button><button data-delta="60">+1 小时</button>
+  </div>
+ </section>
+ <button id="copy" class="primary"><svg class="ic"><use href="#dup"/></svg>复制两地时间</button>
+</main>
+<div id="modal" hidden>
+ <section id="appearanceSheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="appearanceTitle" hidden>
+  <div class="sheetHead"><h2 id="appearanceTitle">外观</h2><button class="close" aria-label="关闭"><svg class="ic"><use href="#close"/></svg></button></div>
+  <div class="modes" role="group" aria-label="选择外观">
+   <button id="mode-dark"><span class="previewMode"><svg class="ic"><use href="#ic-dark"/></svg></span>深色模式<svg class="ic selected"><use href="#mark"/></svg></button>
+   <button id="mode-light"><span class="previewMode"><svg class="ic"><use href="#ic-light"/></svg></span>浅色模式<svg class="ic selected"><use href="#mark"/></svg></button>
+   <button id="mode-system"><span class="previewMode"><svg class="ic"><use href="#ic-system"/></svg></span>跟随系统<svg class="ic selected"><use href="#mark"/></svg></button>
+  </div>
+ </section>
+ <section id="editor" class="sheet" role="dialog" aria-modal="true" aria-labelledby="editTitle" hidden>
+  <div class="sheetHead"><h2 id="editTitle"></h2><button class="close" aria-label="取消"><svg class="ic"><use href="#close"/></svg></button></div>
+  <div class="pickdate">
+   <button id="prev" aria-label="前一天"><svg class="ic"><use href="#left"/></svg></button>
+   <label id="calendar"><svg class="ic"><use href="#cal"/></svg><span id="dateLabel"></span><input type="date" aria-label="选择日期" id="date" min="1970-01-01" max="2100-12-31" required></label>
+   <button id="next" aria-label="后一天"><svg class="ic"><use href="#right"/></svg></button>
+  </div>
+  <div class="digits">
+   <input id="hours" type="text" inputmode="numeric" maxlength="2" placeholder="时" aria-label="小时" autocomplete="off" enterkeyhint="next">
+   <span>:</span>
+   <input id="minutes" type="text" inputmode="numeric" maxlength="2" placeholder="分" aria-label="分钟" autocomplete="off" enterkeyhint="done">
+   <div id="meridiem" hidden><button id="am">上午</button><button id="pm">下午</button></div>
+  </div>
+  <div class="steps" id="presets"></div>
+  <div id="choices" aria-live="polite"></div>
+  <button class="primary" id="apply">确定</button>
+ </section>
+ <section id="manual" class="sheet" role="dialog" aria-modal="true" aria-label="手动复制" hidden>
+  <div class="sheetHead"><h2>长按选中的文字复制</h2><button class="close" aria-label="关闭"><svg class="ic"><use href="#close"/></svg></button></div>
+  <textarea id="copyText" readonly rows="4"></textarea>
+ </section>
+</div>
+<div id="toast" role="status" hidden></div>
+<noscript>请使用支持 JavaScript 的浏览器打开双城时间。</noscript>
+<script id="clock">
+@@CLOCK@@
+</script>
+<script>
+@@SCENES@@
+@@APP@@
+</script>
+</body>
+</html>
+

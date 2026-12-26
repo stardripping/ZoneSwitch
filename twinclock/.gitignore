@@ -1,0 +1,35 @@
+# Android Studio / Gradle
+.gradle/
+.idea/
+*.iml
+local.properties
+build/
+.externalNativeBuild/
+.cxx/
+captures/
+
+# Local output, dependencies and caches
+/out/
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
+
+# Signing credentials never belong in version control
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+key.properties
+keystore.properties
+signing.properties
+.env
+.env.*
+
+# Only track the verified download, never local APK builds.
+*.apk
+!/downloads/TwinClock-1.1.apk
